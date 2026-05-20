@@ -300,11 +300,11 @@ If you use this code or refer to the paper, cite:
 ```bibtex
 @inproceedings{ddm2025,
   title={Distributional Diffusion Models with Scoring Rules},
-  author={[Author names]},
+  author={De Bortoli, Valentin and Galashov, Alexandre and Guntupalli, J. Swaroop and Zhou, Guangyao and Murphy, Kevin and Gretton, Arthur and Doucet, Arnaud},
   booktitle={Proceedings of the 42nd International Conference on Machine Learning (ICML)},
   year={2025},
-  organization={Google DeepMind},
-  note={2D toy experiment implementation: https://github.com/tgravier/ddm-2d-toy}
+  organization={PMLR},
+  note={2D toy experiment implementation: https://github.com/tgravier/DDM_Toy_2D/}
 }
 ```
 
