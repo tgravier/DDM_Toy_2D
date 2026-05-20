@@ -304,7 +304,7 @@ If you use this code or refer to the paper, cite:
   booktitle={Proceedings of the 42nd International Conference on Machine Learning (ICML)},
   year={2025},
   organization={Google DeepMind},
-  note={2D toy experiment implementation: https://github.com/[your-user]/ddm-2d-toy}
+  note={2D toy experiment implementation: https://github.com/tgravier/ddm-2d-toy}
 }
 ```
 
