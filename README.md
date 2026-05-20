@@ -4,6 +4,7 @@ This repository implements the **2D toy experiment** from the ICML 2025 paper:
 
 > **"Distributional Diffusion Models with Scoring Rules"**  
 > Google DeepMind Paris Research
+> Valentin De Bortoli et al
 
 ## Paper Overview
 
