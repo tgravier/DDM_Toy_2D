@@ -153,15 +153,6 @@ uv run python -m scripts.generate_dataset
 - `outputs/dataset/train_data.pt` (102,400 samples, standardized)
 - `outputs/dataset/normalizer.pt` (mean/std statistics)
 
-**Output:**
-```
-Generating dataset with 102400 points...
-✓ Dataset saved to outputs/dataset/train_data.pt
-  Shape: torch.Size([102400, 2])
-  Mean: tensor([...])
-  Std: tensor([...])
-✓ Normalizer saved to outputs/dataset/normalizer.pt
-```
 
 ### 2. Train All Three Models (Parallel)
 
@@ -184,9 +175,7 @@ uv run python -m scripts.sweep_steps
 ```
 
 **Tests:** steps ∈ {2, 5, 10, 20, 50, 100}  
-**Output:**
-- `outputs/logs/steps_sweep.csv` (MMD values)
-- Plots comparing all 3 models
+
 
 ### 4. 2D Parameter Sweep (Steps × Churn)
 
@@ -205,52 +194,6 @@ uv run python -m scripts.sweep_churn_steps
 
 ---
 
-## Key Files
-
-```
-configs/
-  ├── base.py           # Master config (all shared hyperparams)
-  ├── mse.py           # Classical DDIM config
-  ├── ddm_mse.py       # Distributional β=2, λ=0
-  └── ddm.py           # Distributional β=0.1, λ=1
-
-src/
-  ├── training/
-  │   ├── ddm_trainer.py      # Distributional diffusion training
-  │   ├── mse_trainer.py      # Classical MSE training
-  │   ├── losses.py           # GES and MSE loss functions
-  │   ├── scheduler.py        # Linear warmup scheduler
-  │   └── ema.py              # Exponential moving average
-  ├── diffusion/
-  │   ├── sampler.py          # Equation (4) posterior sampling
-  │   ├── forward.py          # Forward process x_t = α_t x_0 + σ_t ε
-  │   └── schedule.py         # α_t, σ_t functions
-  ├── models/
-  │   ├── mlp.py              # Classical architecture
-  │   ├── distributional_mlp.py  # Distributional variant
-  │   └── embeddings.py       # Sinusoidal time embedding
-  ├── data/
-  │   ├── gaussian_mixture.py # Target distribution
-  │   └── loader.py           # Load + normalize dataset
-  ├── evaluation/
-  │   ├── evaluate.py         # Model evaluation wrapper
-  │   ├── metrics.py          # MMD computation
-  │   └── visualization.py    # Plot utilities
-  └── utils/
-      ├── normalizer.py       # Data standardization
-      ├── logger.py           # CSV logging
-      └── device.py           # Device management
-
-scripts/
-  ├── generate_dataset.py         # Create + normalize dataset
-  ├── train.py                    # Single model training entry point
-  ├── train_parallel.py           # Parallel 3-model training
-  ├── sweep_steps.py              # Figure 3: Reverse steps sweep
-  ├── sweep_churn_steps.py        # 2D churn × steps sweep
-  └── test_normalizer.py          # Verify normalization
-```
-
----
 
 ## Key Hyperparameters (All Paper-Specified)
 
@@ -319,11 +262,3 @@ Or acknowledge as: *"Implementation of the 2D toy experiment from 'Distributiona
 - **Flow Matching:** Liphardt et al. (2024), Albergo & Vanden-Eijnden (2024)
 
 ---
-
-## Lessons for Reproducibility Research
-
-1. **Details matter immensely:** Small hyperparameter changes (hidden_dim, warmup schedule, Adam params) can make training fail completely
-2. **Numerical stability requires engineering:** Small β values need explicit clamping - not a theoretical issue, a practical one
-3. **Test each component:** Vectorization bugs, normalization, posterior equations - debug piece by piece
-4. **Paper specifications are sparse:** Architecture details scattered across text; must read very carefully
-5. **Distributional training is tricky:** Particle handling must be consistent across training and sampling
